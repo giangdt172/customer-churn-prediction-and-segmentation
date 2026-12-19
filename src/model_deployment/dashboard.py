@@ -12,17 +12,30 @@ st.set_page_config(
     page_icon="📊",
     layout="wide",
 )
-BASE = os.environ.get("API_URL", "http://127.0.0.1:8000").rstrip("/")
+def _resolve_api_url() -> str:
+    env_url = os.environ.get("API_URL")
+    if env_url:
+        return env_url.rstrip("/")
+    try:
+        secret_url = st.secrets.get("API_URL")
+        if secret_url:
+            return str(secret_url).rstrip("/")
+    except Exception:
+        pass
+    return "http://127.0.0.1:8000"
+
+
+BASE = _resolve_api_url()
 
 
 def api_get(path: str, **params) -> dict | list:
-    response = requests.get(BASE + path, params=params, timeout=30)
+    response = requests.get(BASE + path, params=params, timeout=60)
     response.raise_for_status()
     return response.json()
 
 
 def api_post(path: str, payload: dict, **params) -> dict:
-    response = requests.post(BASE + path, json=payload, params=params, timeout=30)
+    response = requests.post(BASE + path, json=payload, params=params, timeout=60)
     response.raise_for_status()
     return response.json()
 

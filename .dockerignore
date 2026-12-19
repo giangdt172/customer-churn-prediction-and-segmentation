@@ -6,5 +6,6 @@ data/generated
 data/processed
 data/raw
 deliverables
-reports/week*
+notebooks
+reports/secondary_seed2029
 tests
