@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: bank-churn-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        value: "*"
+  - type: web
+    name: bank-churn-dashboard
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.dashboard
+    envVars:
+      # Set this in Render dashboard to the public HTTPS URL of bank-churn-api (no trailing slash)
+      - key: API_URL
+        sync: false

@@ -1,0 +1,10 @@
+{
+  "model": "RandomForest_static",
+  "raw_sha256": "94b7a6206c533e124bbf7266f69a88dbd7d5c031384a736dfbe2808cd9edf284",
+  "artifacts": {
+    "classifier.joblib": "736bb7f8911cf7fe8268668bb1b6aa071e7698d68e153f8e0529397af5ae0f84",
+    "segmentation.joblib": "e68584caeec864f1ed53ceca805d2ebc7694571955310f3640c78d01eaeeafc4",
+    "splits.csv": "70f3ea4ad15cf1f847fdb52ea62320275df9121c18be375c16eb99cd765daeab",
+    "feature_sets.json": "1fa7917b05b5f722f7f69ff75be867167f921ee85d8c51d7749ea729e54214b1"
+  }
+}

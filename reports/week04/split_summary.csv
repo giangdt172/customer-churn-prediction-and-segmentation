@@ -1,0 +1,5 @@
+split,rows,positives,churn_rate
+calibration,1000,204,0.204
+test,1500,306,0.204
+train,6000,1222,0.20366666666666666
+validation,1500,305,0.20333333333333334

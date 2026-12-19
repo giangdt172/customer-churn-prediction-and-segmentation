@@ -1,0 +1,39 @@
+pair,row_dim,col_dim,customers,churn_rate
+Age Band × Active Member,"(17, 29]",0,456,0.10526315789473684
+Age Band × Active Member,"(17, 29]",1,493,0.058823529411764705
+Age Band × Active Member,"(29, 39]",0,1269,0.14026792750197006
+Age Band × Active Member,"(29, 39]",1,1324,0.0755287009063444
+Age Band × Active Member,"(39, 49]",0,880,0.37727272727272726
+Age Band × Active Member,"(39, 49]",1,747,0.2182061579651941
+Age Band × Active Member,"(49, 59]",0,218,0.8027522935779816
+Age Band × Active Member,"(49, 59]",1,289,0.3633217993079585
+Age Band × Active Member,"(59, 69]",0,63,0.9206349206349206
+Age Band × Active Member,"(59, 69]",1,167,0.16167664670658682
+Age Band × Active Member,"(69, 100]",0,10,0.4
+Age Band × Active Member,"(69, 100]",1,84,0.03571428571428571
+Country × Products Number,France,1,1506,0.21713147410358566
+Country × Products Number,France,2,1445,0.057439446366782006
+Country × Products Number,France,3,72,0.7916666666666666
+Country × Products Number,France,4,19,1.0
+Country × Products Number,Germany,1,826,0.42493946731234866
+Country × Products Number,Germany,2,616,0.11525974025974026
+Country × Products Number,Germany,3,59,0.8983050847457628
+Country × Products Number,Germany,4,13,1.0
+Country × Products Number,Spain,1,713,0.22580645161290322
+Country × Products Number,Spain,2,688,0.07994186046511628
+Country × Products Number,Spain,3,39,0.717948717948718
+Country × Products Number,Spain,4,4,1.0
+Country × Balance Band,France,"(-1.0, 0.0]",1462,0.13132694938440492
+Country × Balance Band,France,"(0.0, 50000.0]",27,0.5555555555555556
+Country × Balance Band,France,"(50000.0, 100000.0]",382,0.17015706806282724
+Country × Balance Band,France,"(100000.0, 150000.0]",911,0.16245883644346873
+Country × Balance Band,France,"(150000.0, inf]",260,0.25384615384615383
+Country × Balance Band,Germany,"(0.0, 50000.0]",15,0.0
+Country × Balance Band,Germany,"(50000.0, 100000.0]",321,0.21806853582554517
+Country × Balance Band,Germany,"(100000.0, 150000.0]",969,0.3849329205366357
+Country × Balance Band,Germany,"(150000.0, inf]",209,0.215311004784689
+Country × Balance Band,Spain,"(-1.0, 0.0]",683,0.13616398243045388
+Country × Balance Band,Spain,"(0.0, 50000.0]",10,0.5
+Country × Balance Band,Spain,"(50000.0, 100000.0]",196,0.24489795918367346
+Country × Balance Band,Spain,"(100000.0, 150000.0]",409,0.15403422982885084
+Country × Balance Band,Spain,"(150000.0, inf]",146,0.2671232876712329

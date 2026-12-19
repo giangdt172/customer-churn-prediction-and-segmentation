@@ -1,0 +1,13 @@
+step,before_rows,after_rows,cells_flagged_or_changed
+exact duplicates,10000,10000,0
+quarantine invalid ID/target or conflicting duplicates,10000,10000,0
+invalid credit_score,10000,10000,0
+invalid age,10000,10000,0
+invalid tenure,10000,10000,0
+invalid balance,10000,10000,0
+invalid products_number,10000,10000,0
+invalid estimated_salary,10000,10000,0
+invalid credit_card,10000,10000,0
+invalid active_member,10000,10000,0
+invalid country,10000,10000,0
+invalid gender,10000,10000,0

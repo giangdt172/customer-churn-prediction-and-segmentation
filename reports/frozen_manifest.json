@@ -1,0 +1,10 @@
+{
+  "model": "XGBoost_static",
+  "raw_sha256": "94b7a6206c533e124bbf7266f69a88dbd7d5c031384a736dfbe2808cd9edf284",
+  "artifacts": {
+    "classifier.joblib": "1bf98ad0fc64fadaa8aecc19f26ee662e2e4523590c08160f23e234826adb00d",
+    "segmentation.joblib": "12a7eaabb8e4ff9833e20b1e9c20be931ea2dd5cbf5c7d2933a6bb515962b30e",
+    "splits.csv": "59675349591fe6d35609e0625491eb49659a0a8d883e1aa37650e488678609b5",
+    "feature_sets.json": "327322f5b099a24df35466e0f488dd357435a8054d69a6175d10611e278a744b"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "seed": 42,
+  "months": 12,
+  "persistence": 0.75,
+  "noise_sd": 0.055,
+  "trend_sd": 0.025,
+  "shock_probability": 0.05,
+  "shock_sd": 0.2,
+  "season_amplitude": 0.06,
+  "contact_cost": 10.0,
+  "monthly_margin_proxy_base": 3.0,
+  "monthly_margin_per_product": 2.0,
+  "margin_per_transaction": 0.01,
+  "remaining_months": 12,
+  "retention_success_rates": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "base_success": 0.2,
+  "campaign_budget": 3000,
+  "max_selected_temporal": 12,
+  "correlation_cutoff": 0.92,
+  "target_validation_recall": 0.92,
+  "aspirational_precision": 0.35,
+  "recall_sensitivity": [
+    0.85,
+    0.9,
+    0.92,
+    0.94,
+    0.95
+  ],
+  "split_seed": 2027,
+  "customer_value": 500.0,
+  "clv_proxy": {
+    "base_annual_value": 120.0,
+    "balance_rate": 0.008,
+    "product_value": 45.0,
+    "txn_value_rate": 0.02,
+    "min_value": 100.0,
+    "max_value": 2500.0
+  },
+  "budget_frontier": [
+    0,
+    500,
+    1000,
+    2000,
+    3000,
+    4500,
+    6000,
+    8000,
+    10000
+  ],
+  "clustering": {
+    "k_min": 2,
+    "k_max": 6,
+    "actionable_k": 4,
+    "n_bootstrap": 5,
+    "permutation_seeds": [
+      101,
+      211,
+      307
+    ],
+    "min_share": 0.05,
+    "min_ari": 0.75,
+    "ward_fit_limit": 2500
+  },
+  "risk_tiers": {
+    "medium": 0.25,
+    "high": 0.5
+  },
+  "monitoring": {
+    "min_batch_rows": 200,
+    "min_class_count": 30,
+    "numeric_psi_threshold": 0.25,
+    "categorical_tv_threshold": 0.15,
+    "score_psi_threshold": 0.2,
+    "cluster_tv_threshold": 0.15,
+    "cluster_p95_ratio_threshold": 1.25,
+    "f1_drop_threshold": 0.1
+  }
+}

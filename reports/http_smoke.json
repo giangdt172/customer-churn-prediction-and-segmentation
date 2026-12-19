@@ -1,0 +1,181 @@
+{
+  "health": {
+    "status": "ok",
+    "version": "2.1",
+    "model": "XGBoost_static",
+    "demo_customers": 1500,
+    "personas": 4,
+    "target": "original Kaggle churn; horizon unverified"
+  },
+  "/": 200,
+  "/docs": 200,
+  "/eda": 200,
+  "/customers/directory?country=Germany&risk_tier=High&limit=25": 200,
+  "/overview": 200,
+  "/explain": 200,
+  "/fairness": 200,
+  "/segments": 200,
+  "/segments/comparison": 200,
+  "/segments/matrix": 200,
+  "/policy/frontier": 200,
+  "/monitoring": 200,
+  "/campaign": 200,
+  "/campaign?value_mode=clv": 200,
+  "/campaign?budget=-1": 422,
+  "/predict/15634602": 200,
+  "/predict/0": 404,
+  "/predict/15634602?success=2": 422,
+  "POST /predict": 200,
+  "example_new_customer": {
+    "customer_id": null,
+    "profile": {
+      "country": "Germany",
+      "gender": "Female",
+      "age": 49,
+      "tenure": 3,
+      "balance": 130000.0,
+      "products_number": 3,
+      "credit_score": 620,
+      "active_member": 0,
+      "credit_card": 1,
+      "estimated_salary": 95000.0,
+      "rfm_recency": null,
+      "rfm_frequency_3m": null,
+      "login_mean_3m": null,
+      "complaints_6m": null
+    },
+    "risk_score": 0.9838064166652024,
+    "risk_tier": "High",
+    "f1_flag": true,
+    "persona": "Engaged Digital Core",
+    "behavioral_cluster": 1,
+    "hierarchical_cluster": 1,
+    "top_drivers": [
+      {
+        "feature": "products_number",
+        "label": "Number of Products",
+        "value": 3,
+        "contribution": 3.0804,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "age",
+        "label": "Customer Age",
+        "value": 49,
+        "contribution": 1.149,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "balance",
+        "label": "Account Balance",
+        "value": 130000.0,
+        "contribution": 0.4229,
+        "direction": "increases_risk"
+      }
+    ],
+    "clv_proxy": 1295.0,
+    "expected_net_value": 88.38,
+    "expected_net_value_clv": 246.81,
+    "eligible_for_contact": true,
+    "strategy": "Low-cost digital reinforcement to sustain healthy engagement.",
+    "playbook": {
+      "channel": "In-app nudge + push notification",
+      "offer_cost": 8.0,
+      "recommended_action": "Automated digital tips, cashback milestone, frictionless support"
+    },
+    "assumptions": {
+      "value": 500.0,
+      "success": 0.2,
+      "cost": 10.0
+    },
+    "note": "Scenario only; illustrative CLV proxy and uniform economics are not measured profit or causal uplift."
+  },
+  "POST /predict invalid": 422,
+  "campaign_uniform_summary": {
+    "value_mode": "uniform",
+    "population": 1500,
+    "eligible": 746,
+    "contacts": 300,
+    "campaign_cost": 3000.0,
+    "predicted_expected_net": 16230.858080678583,
+    "expected_churners_contacted": 192.3085808067858,
+    "budget": 3000.0,
+    "note": "Prospective scenario using calibrated model scores, not observed outcomes or causal uplift."
+  },
+  "campaign_clv_summary": {
+    "value_mode": "clv",
+    "population": 1500,
+    "eligible": 997,
+    "contacts": 300,
+    "campaign_cost": 3000.0,
+    "predicted_expected_net": 41350.70692227144,
+    "expected_churners_contacted": 170.4967229077166,
+    "budget": 3000.0,
+    "note": "Prospective scenario using calibrated model scores, not observed outcomes or causal uplift."
+  },
+  "example_prediction": {
+    "customer_id": 15634602,
+    "profile": {
+      "country": "France",
+      "gender": "Female",
+      "age": 42.0,
+      "tenure": 2.0,
+      "balance": 0.0,
+      "products_number": 1.0,
+      "credit_score": 619.0,
+      "active_member": 1.0,
+      "credit_card": 1.0,
+      "estimated_salary": 101348.88,
+      "rfm_recency": 4.0,
+      "rfm_frequency_3m": 34.0,
+      "login_mean_3m": 15.33,
+      "complaints_6m": 1.0
+    },
+    "risk_score": 0.26221466961828466,
+    "risk_tier": "Medium",
+    "f1_flag": false,
+    "persona": "Engaged Digital Core",
+    "behavioral_cluster": 1,
+    "hierarchical_cluster": 2,
+    "top_drivers": [
+      {
+        "feature": "products_number",
+        "label": "Number of Products",
+        "value": 1.0,
+        "contribution": 0.4472,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "active_member",
+        "label": "Active Member Status",
+        "value": 1.0,
+        "contribution": -0.4078,
+        "direction": "decreases_risk"
+      },
+      {
+        "feature": "gender",
+        "label": "Gender",
+        "value": "Female",
+        "contribution": 0.2624,
+        "direction": "increases_risk"
+      }
+    ],
+    "clv_proxy": 261.35,
+    "expected_net_value": 16.22,
+    "expected_net_value_clv": 5.71,
+    "eligible_for_contact": true,
+    "strategy": "Low-cost digital reinforcement to sustain healthy engagement.",
+    "playbook": {
+      "channel": "In-app nudge + push notification",
+      "offer_cost": 8.0,
+      "recommended_action": "Automated digital tips, cashback milestone, frictionless support"
+    },
+    "assumptions": {
+      "value": 500.0,
+      "success": 0.2,
+      "cost": 10.0
+    },
+    "note": "Scenario only; illustrative CLV proxy and uniform economics are not measured profit or causal uplift."
+  },
+  "note": "Actual loopback HTTP server test across all v2.1 endpoints; public cloud not tested here."
+}

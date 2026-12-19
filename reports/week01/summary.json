@@ -1,0 +1,15 @@
+{
+  "customers": 10000,
+  "monthly_rows": 120000,
+  "months": 12,
+  "observed_churn_rate": 0.2037,
+  "retention_rate": 0.7963,
+  "total_balance": 764858892.88,
+  "churned_balance_at_risk": 185588094.63,
+  "balance_at_risk_share": 0.24264357302715864,
+  "mean_margin_proxy_units": 74.696804,
+  "mean_clv_proxy_units": 990.4381577359999,
+  "median_clv_proxy_units": 1094.87232,
+  "cost_for_100_contacts_units": 1000.0,
+  "target_excluded": true
+}

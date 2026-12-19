@@ -1,0 +1,26 @@
+{
+  "channel_reconciliation_ok": true,
+  "failed_txn_le_txn_ok": true,
+  "unresolved_le_complaints_le_support_ok": true,
+  "auto_debit_le_txn_ok": true,
+  "nonnegative_values_ok": true,
+  "zero_txn_consistency_ok": true,
+  "all_12_months_complete_ok": true,
+  "all_passed": true,
+  "active_vs_inactive_monthly_means": {
+    "0": {
+      "txn_count": 9.332,
+      "app_logins": 8.931,
+      "failed_logins": 0.484,
+      "complaints": 0.129,
+      "auto_debit_txns": 2.296
+    },
+    "1": {
+      "txn_count": 22.765,
+      "app_logins": 15.657,
+      "failed_logins": 0.794,
+      "complaints": 0.148,
+      "auto_debit_txns": 5.584
+    }
+  }
+}

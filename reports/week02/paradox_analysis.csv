@@ -1,0 +1,17 @@
+analysis,country,segment,customers,churn_rate,zero_balance_share,mean_balance
+products_churn_spike,All,1 product(s),3045,0.27553366174055827,0.17077175697865354,99312.81903119868
+products_churn_spike,All,2 product(s),2749,0.07602764641687887,0.5649327028010186,52392.931549654415
+products_churn_spike,All,3 product(s),170,0.8117647058823529,0.37058823529411766,76502.60564705882
+products_churn_spike,All,4 product(s),36,1.0,0.25,93922.85916666666
+zero_balance_by_country_product,France,1 product(s),1506,0.21713147410358566,0.23306772908366533,92033.98144754316
+zero_balance_by_country_product,France,2 product(s),1445,0.057439446366782006,0.7370242214532872,31629.75094117647
+zero_balance_by_country_product,France,3 product(s),72,0.7916666666666666,0.5416666666666666,50329.25236111111
+zero_balance_by_country_product,France,4 product(s),19,1.0,0.3684210526315789,75177.71
+zero_balance_by_country_product,Germany,1 product(s),826,0.42493946731234866,0.0,119219.93794188861
+zero_balance_by_country_product,Germany,2 product(s),616,0.11525974025974026,0.0,120182.42732142858
+zero_balance_by_country_product,Germany,3 product(s),59,0.8983050847457628,0.0,126535.33118644066
+zero_balance_by_country_product,Germany,4 product(s),13,1.0,0.0,126756.08615384615
+zero_balance_by_country_product,Spain,1 product(s),713,0.22580645161290322,0.2370266479663394,91625.0899719495
+zero_balance_by_country_product,Spain,2 product(s),688,0.07994186046511628,0.7093023255813954,35306.40042151163
+zero_balance_by_country_product,Spain,3 product(s),39,0.717948717948718,0.6153846153846154,49132.108974358984
+zero_balance_by_country_product,Spain,4 product(s),4,1.0,0.5,76254.33

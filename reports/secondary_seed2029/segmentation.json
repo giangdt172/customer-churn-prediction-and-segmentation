@@ -1,0 +1,21 @@
+{
+  "k": 2,
+  "silhouette": 0.2824633037466504,
+  "davies_bouldin": 1.4051592149041405,
+  "min_share": 0.3546666666666667,
+  "median_ari": 0.9786044257967424,
+  "validation_gate_passed": true,
+  "actionable_k": 4,
+  "actionable_val_silhouette": 0.07368569671544513,
+  "actionable_test_silhouette": 0.0753789985187046,
+  "actionable_min_test_share": 0.178,
+  "ward_k4_val_silhouette": 0.06460604889027599,
+  "ward_assignment_method": "ward_nearest_centroid_surrogate",
+  "personas": [
+    "Affluent Active Savers",
+    "Affluent Dormant Savers",
+    "Engaged Digital Core",
+    "Passive Multi-Product"
+  ],
+  "ablation_rows": 8
+}

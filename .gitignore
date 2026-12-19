@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.pyc
+data/generated/
+data/processed/
+*.log
+Business_Analytics_Project_Announcement.pdf

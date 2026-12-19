@@ -1,0 +1,7 @@
+feature,lower,upper,flagged
+credit_score,383.5,915.5,10
+age,14.0,62.0,224
+tenure,-5.5,14.5,0
+balance,-192093.04499999998,320155.07499999995,0
+products_number,-0.5,3.5,36
+estimated_salary,-93433.2575,295671.0225,0

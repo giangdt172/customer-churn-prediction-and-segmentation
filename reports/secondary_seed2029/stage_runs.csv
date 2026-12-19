@@ -1,0 +1,10 @@
+stage,status,seconds
+1 generation,PASS,1.02
+3 cleaning,PASS,1.07
+4 features and split,PASS,2.56
+2 training-only EDA,PASS,3.61
+5A fit/calibrate/select,PASS,7.42
+"5B fit, ablation, Ward & personas",PASS,5.33
+"5A held-out eval, explainability, lift & fairness",PASS,13.85
+"5 integration, Risk×Persona matrix & CLV policy",PASS,0.54
+7 four-pillar monitoring replay,PASS,2.98

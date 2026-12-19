@@ -1,0 +1,27 @@
+{
+  "selected": "XGBoost_static",
+  "criterion": "validation F1, then AP",
+  "candidates_evaluated": 18,
+  "validation": {
+    "model": "XGBoost_static",
+    "n": 1500,
+    "positives": 305,
+    "threshold": 0.2938862008869823,
+    "tp": 205,
+    "fp": 120,
+    "fn": 100,
+    "tn": 1075,
+    "precision": 0.6307692307692307,
+    "recall": 0.6721311475409836,
+    "f1": 0.6507936507936508,
+    "roc_auc": 0.8719555525070305,
+    "ap": 0.6936121864538402,
+    "brier": 0.10158594715939293
+  },
+  "threshold": 0.2938862008869823,
+  "value_thresholds": {
+    "0.05": 0.3799934012109047,
+    "0.2": 0.09856795272720016,
+    "0.6": 0.06385359515594691
+  }
+}

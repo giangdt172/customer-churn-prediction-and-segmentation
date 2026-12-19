@@ -1,0 +1,27 @@
+{
+  "selected": "RandomForest_static",
+  "criterion": "validation F1, then AP",
+  "candidates_evaluated": 18,
+  "validation": {
+    "model": "RandomForest_static",
+    "n": 1500,
+    "positives": 306,
+    "threshold": 0.2947149577101045,
+    "tp": 196,
+    "fp": 98,
+    "fn": 110,
+    "tn": 1096,
+    "precision": 0.6666666666666666,
+    "recall": 0.6405228758169934,
+    "f1": 0.6533333333333333,
+    "roc_auc": 0.8664181473817891,
+    "ap": 0.6993156964225503,
+    "brier": 0.1021564870988794
+  },
+  "threshold": 0.2947149577101045,
+  "value_thresholds": {
+    "0.05": 0.3172507217886345,
+    "0.2": 0.0750313848081649,
+    "0.6": 0.01914046448174081
+  }
+}

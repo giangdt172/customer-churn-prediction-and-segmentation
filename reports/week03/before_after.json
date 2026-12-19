@@ -1,0 +1,29 @@
+{
+  "customers_before": {
+    "rows": 10000,
+    "missing_cells": 0,
+    "duplicates": 0
+  },
+  "customers_after": {
+    "rows": 10000,
+    "missing_cells": 0,
+    "duplicates": 0
+  },
+  "behavior_before": {
+    "rows": 120000,
+    "missing_cells": 0,
+    "duplicates": 0
+  },
+  "behavior_after": {
+    "rows": 120000,
+    "missing_cells": 0,
+    "duplicates": 0
+  },
+  "duplicate_customer_ids_before": 0,
+  "duplicate_customer_months_before": 0,
+  "customer_quarantined": 0,
+  "behavior_quarantined": 0,
+  "incomplete_histories": 0,
+  "zero_balance_retained": 3617,
+  "predictor_missing_policy": "defer statistical imputation to training-fitted pipeline"
+}

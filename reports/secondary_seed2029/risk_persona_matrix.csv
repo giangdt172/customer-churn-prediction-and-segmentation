@@ -1,0 +1,13 @@
+risk_tier,persona,customers,churners,churn_rate,mean_risk,balance_at_risk,recommended_channel,offer_cost,recommended_action,priority
+High,Affluent Active Savers,59,45,0.7627118644067796,0.7095658994286365,3812439.6199999996,In-app relationship banner + email,20.0,"Loyalty bundle, savings renewal perks, wealth advisory prompt",P1 - Immediate
+High,Affluent Dormant Savers,62,50,0.8064516129032258,0.7292016828490092,4874506.000000001,Dedicated RM call + personalized email,30.0,"Proactive relationship review, rate match, re-activation offer",P1 - Immediate
+High,Engaged Digital Core,41,34,0.8292682926829268,0.7869877362348595,3258254.2600000002,In-app nudge + push notification,8.0,"Automated digital tips, cashback milestone, frictionless support",P2 - High
+High,Passive Multi-Product,21,16,0.7619047619047619,0.7900297905754654,1299210.46,Low-cost SMS / email campaign,10.0,"Re-activation survey, auto-debit check-in, onboarding nudge",P2 - High
+Medium,Affluent Active Savers,80,32,0.4,0.3557826707266269,2689157.02,In-app relationship banner + email,20.0,"Loyalty bundle, savings renewal perks, wealth advisory prompt",P2 - High
+Medium,Affluent Dormant Savers,54,15,0.2777777777777778,0.3600028949767263,1206572.69,Dedicated RM call + personalized email,30.0,"Proactive relationship review, rate match, re-activation offer",P2 - High
+Medium,Engaged Digital Core,17,7,0.4117647058823529,0.36021613729085844,828967.09,In-app nudge + push notification,8.0,"Automated digital tips, cashback milestone, frictionless support",P3 - Standard
+Medium,Passive Multi-Product,10,2,0.2,0.34008552202316106,111911.63,Low-cost SMS / email campaign,10.0,"Re-activation survey, auto-debit check-in, onboarding nudge",P3 - Standard
+Low,Affluent Active Savers,336,47,0.13988095238095238,0.10243071037904483,4678743.08,In-app relationship banner + email,20.0,"Loyalty bundle, savings renewal perks, wealth advisory prompt",P4 - Monitor
+Low,Affluent Dormant Savers,186,17,0.0913978494623656,0.11943549141876021,1441406.4,Dedicated RM call + personalized email,30.0,"Proactive relationship review, rate match, re-activation offer",P4 - Monitor
+Low,Engaged Digital Core,398,27,0.0678391959798995,0.053719488325619284,1522905.0599999998,In-app nudge + push notification,8.0,"Automated digital tips, cashback milestone, frictionless support",P4 - Monitor
+Low,Passive Multi-Product,236,13,0.05508474576271186,0.06683241356926527,375306.37,Low-cost SMS / email campaign,10.0,"Re-activation survey, auto-debit check-in, onboarding nudge",P4 - Monitor

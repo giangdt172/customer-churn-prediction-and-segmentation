@@ -1,0 +1,27 @@
+{
+  "static_features": 10,
+  "static_domain_features": 5,
+  "features_total": 34,
+  "selected_temporal": [
+    "txn_mean_3m",
+    "auto_debit_share_3m",
+    "balance_slope_6m",
+    "complaints_6m",
+    "balance_change_3m",
+    "txn_last",
+    "balance_mean_3m",
+    "txn_failure_rate_6m",
+    "rfm_monetary_3m",
+    "mobile_share_3m",
+    "support_calls_6m",
+    "login_std_6m"
+  ],
+  "feature_set_sizes": {
+    "static": 10,
+    "static_engineered": 15,
+    "augmented": 44,
+    "selected": 22
+  },
+  "training_class_ratio": 3.909983633387889,
+  "imbalance_strategy": "class-weighted static and static_engineered controls, training only; no SMOTE"
+}

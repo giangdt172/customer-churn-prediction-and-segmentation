@@ -1,0 +1,1 @@
+customer_id,month,txn_count,txn_value,app_logins,failed_logins,complaints,unresolved_complaints,support_calls,failed_transactions,auto_debit_txns,mobile_txns,atm_txns,branch_txns,monthly_balance,last_txn_day
