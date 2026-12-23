@@ -228,6 +228,104 @@ def customers_directory(
     }
 
 
+@lru_cache(maxsize=1)
+def test_review_table() -> pd.DataFrame:
+    """Held-out test review table joining predicted risk, persona, playbook, and actual churn."""
+    clf, _, _ = assets()
+    base = directory_table().copy()
+    preds = pd.read_csv(REP / "test_predictions.csv")[[ID, "churn", "flag"]].rename(
+        columns={"churn": "actual_churn", "flag": "predicted_churn"}
+    )
+    df = base.merge(preds, left_on="customer_id", right_on=ID, how="inner", validate="one_to_one")
+    if ID in df.columns and ID != "customer_id":
+        df = df.drop(columns=[ID])
+    df["actual_churn"] = df["actual_churn"].astype(int)
+    df["predicted_churn"] = df["predicted_churn"].astype(bool)
+
+    def _outcome(r: pd.Series) -> str:
+        if r["predicted_churn"] and r["actual_churn"] == 1:
+            return "TP"
+        if not r["predicted_churn"] and r["actual_churn"] == 0:
+            return "TN"
+        if r["predicted_churn"] and r["actual_churn"] == 0:
+            return "FP"
+        return "FN"
+
+    df["outcome"] = df.apply(_outcome, axis=1)
+    df["recommended_action"] = df["persona"].map(
+        lambda p: PLAYBOOK.get(p, PLAYBOOK["Passive Multi-Product"])["recommended_action"]
+    )
+    df["channel"] = df["persona"].map(
+        lambda p: PLAYBOOK.get(p, PLAYBOOK["Passive Multi-Product"])["channel"]
+    )
+    df["offer_cost"] = df["persona"].map(
+        lambda p: PLAYBOOK.get(p, PLAYBOOK["Passive Multi-Product"])["offer_cost"]
+    )
+    df["threshold"] = float(clf["threshold"])
+    return df
+
+
+@app.get("/test-review")
+def test_review(
+    country: Optional[str] = Query(None),
+    risk_tier_filter: Optional[Literal["High", "Medium", "Low"]] = Query(None, alias="risk_tier"),
+    persona: Optional[str] = Query(None),
+    actual_churn: Optional[int] = Query(None, ge=0, le=1),
+    outcome: Optional[Literal["TP", "FP", "FN", "TN"]] = Query(None),
+    search_id: Optional[str] = Query(None),
+    limit: int = Query(200, ge=1, le=1500),
+) -> dict:
+    df = test_review_table()
+    if country and country != "All":
+        df = df[df["country"] == country]
+    if risk_tier_filter:
+        df = df[df["risk_tier"] == risk_tier_filter]
+    if persona and persona != "All":
+        df = df[df["persona"] == persona]
+    if actual_churn is not None:
+        df = df[df["actual_churn"] == actual_churn]
+    if outcome:
+        df = df[df["outcome"] == outcome]
+    if search_id and search_id.strip():
+        q = search_id.strip()
+        df = df[df["customer_id"].astype(str).str.contains(q, na=False)]
+
+    total = int(len(df))
+    actual_rate = float(df["actual_churn"].mean()) if total else 0.0
+    avg_risk = float(df["risk_score"].mean()) if total else 0.0
+    accuracy = float((df["outcome"].isin(["TP", "TN"])).mean()) if total else 0.0
+    return {
+        "total_matched": total,
+        "returned": int(min(total, limit)),
+        "summary": {
+            "actual_churn_rate": actual_rate,
+            "avg_predicted_risk": avg_risk,
+            "match_accuracy": accuracy,
+        },
+        "customers": _clean_records(df.head(limit)),
+        "note": "Held-out test evaluation review combining calibrated predictions, personas, retention playbooks, and observed Kaggle churn.",
+    }
+
+
+@app.get("/test-review/{customer_id}")
+def test_review_detail(
+    customer_id: int,
+    value: float = Query(500.0, ge=0.0, le=1e9),
+    success: float = Query(0.2, ge=0.0, le=1.0),
+    cost: float = Query(10.0, ge=0.0, le=1e9),
+) -> dict:
+    clf, seg, demo = assets()
+    if customer_id not in demo.index:
+        raise HTTPException(status_code=404, detail="Test customer not found")
+    row_df = demo.loc[[customer_id]]
+    resp = _build_prediction_response(customer_id, row_df, clf, seg, value, success, cost)
+    rev = test_review_table()
+    match = rev.loc[rev["customer_id"] == customer_id].iloc[0]
+    resp["actual_churn"] = int(match["actual_churn"])
+    resp["outcome"] = str(match["outcome"])
+    return resp
+
+
 @app.get("/predict/{customer_id}")
 def predict_by_id(
     customer_id: int,

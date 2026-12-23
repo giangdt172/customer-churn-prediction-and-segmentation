@@ -66,6 +66,6 @@ python smoke_http.py
 
 ## Documentation & Caveats
 
-- [`docs/RESULTS.md`](docs/RESULTS.md) · [`docs/PIPELINE.md`](docs/PIPELINE.md) · [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) · [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) · [`docs/STREAMLIT.md`](docs/STREAMLIT.md) · [`docs/PLAN.md`](docs/PLAN.md)
+- [`docs/PROJECT_GUIDE_VI.md`](docs/PROJECT_GUIDE_VI.md) *(cẩm nang giải thích chi tiết bằng tiếng Việt)* · [`docs/RESULTS.md`](docs/RESULTS.md) · [`docs/PIPELINE.md`](docs/PIPELINE.md) · [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) · [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) · [`docs/STREAMLIT.md`](docs/STREAMLIT.md) · [`docs/PLAN.md`](docs/PLAN.md)
 - Original Kaggle churn labels lack event timestamps (retrospective proxy, not verified next-quarter outcomes). Behavioral histories are label-free simulations, and CLV/cost/response rates (`q`) are explicit scenario assumptions.
 - Cloud live links (Render / Streamlit Community Cloud) require separate publication outside this local workspace; see [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the step-by-step guide and 5-minute demo script.

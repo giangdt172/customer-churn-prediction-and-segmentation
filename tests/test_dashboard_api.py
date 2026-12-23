@@ -133,3 +133,22 @@ def test_campaign_uniform_and_clv() -> None:
     assert client.get("/campaign?budget=0&cost=0").json()["contacts"] == 1500
     assert client.get("/campaign?budget=-1").status_code == 422
     assert client.get("/campaign?success=2").status_code == 422
+
+
+def test_test_review_endpoints() -> None:
+    res = client.get("/test-review?limit=50")
+    assert res.status_code == 200
+    body = res.json()
+    assert body["total_matched"] == 1500
+    first = body["customers"][0]
+    assert {"customer_id", "risk_score", "actual_churn", "outcome", "persona", "recommended_action"} <= set(first)
+
+    cid = first["customer_id"]
+    detail = client.get(f"/test-review/{cid}")
+    assert detail.status_code == 200
+    d_body = detail.json()
+    assert d_body["customer_id"] == cid
+    assert d_body["actual_churn"] in {0, 1}
+    assert d_body["outcome"] in {"TP", "FP", "FN", "TN"}
+    assert "playbook" in d_body
+    assert client.get("/test-review/0").status_code == 404
