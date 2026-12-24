@@ -453,10 +453,250 @@ def page_campaign(assumptions: dict, budget: float) -> None:
     st.info(data["note"])
 
 
+_BATCH_META: dict[str, dict] = {
+    "replay_1": {
+        "source": "Test Set (Held-out)",
+        "is_simulated": False,
+        "desc": "500 held-out test customers (with actual labels)",
+    },
+    "replay_2": {
+        "source": "Test Set (Held-out)",
+        "is_simulated": False,
+        "desc": "500 held-out test customers (with actual labels)",
+    },
+    "replay_3": {
+        "source": "Test Set (Held-out)",
+        "is_simulated": False,
+        "desc": "500 held-out test customers (with actual labels)",
+    },
+    "controlled_shift": {
+        "source": "Simulated Stress-Test",
+        "is_simulated": True,
+        "desc": "Age +15 yrs & Active Member = 0 (unlabeled)",
+    },
+    "engagement_friction_shift": {
+        "source": "Simulated Stress-Test",
+        "is_simulated": True,
+        "desc": "Txns/Logins -70%, Complaints +3, Failed Logins +4 (unlabeled)",
+    },
+}
+
+
+def _get_batch_meta(batch_name: str) -> dict:
+    return _BATCH_META.get(
+        batch_name,
+        {
+            "source": "Incoming Batch",
+            "is_simulated": False,
+            "desc": "External batch evaluation",
+        },
+    )
+
+
+def _alert_reasons(row: pd.Series) -> str:
+    reasons: list[str] = []
+    feat_alerts = int(row["drift_alerts"]) if pd.notna(row.get("drift_alerts")) else 0
+    if feat_alerts > 0:
+        reasons.append(f"Feature Drift ({feat_alerts})")
+    if bool(row.get("score_drift_alert", False)):
+        reasons.append(f"Score PSI ({float(row['score_psi']):.3f})")
+    if bool(row.get("cluster_drift_alert", False)):
+        reasons.append(f"Cluster TV ({float(row['cluster_tv']):.3f})")
+    if bool(row.get("review_trigger", False)) and not reasons:
+        reasons.append("F1 Drop (>0.10)")
+    return ", ".join(reasons) if reasons else "None"
+
+
+def page_monitoring() -> None:
+    st.subheader("Model Monitoring & Drift Detection")
+    st.caption(
+        "Batch-level monitoring (offline replay & simulated stress-tests, ≥ 200 rows/batch). "
+        "Single 'Predict New Customer' requests are stateless and not logged into monitoring."
+    )
+
+    mon = api_get("/monitoring")
+    sum_df = pd.DataFrame(mon["summary"]).copy()
+    drift_df = pd.DataFrame(mon["drift"]).copy()
+    cl_df = pd.DataFrame(mon.get("cluster_monitoring", [])).copy()
+
+    sum_df["source"] = sum_df["batch"].map(lambda b: _get_batch_meta(b)["source"])
+    sum_df["is_simulated"] = sum_df["batch"].map(lambda b: _get_batch_meta(b)["is_simulated"])
+    sum_df["scenario"] = sum_df["batch"].map(lambda b: _get_batch_meta(b)["desc"])
+    sum_df["alert_reason"] = sum_df.apply(_alert_reasons, axis=1)
+    sum_df["is_alert"] = sum_df["review_trigger"].fillna(False).astype(bool)
+
+    test_batches_df = sum_df[~sum_df["is_simulated"]].copy()
+    sim_batches_df = sum_df[sum_df["is_simulated"]].copy()
+    alert_df = sum_df[sum_df["is_alert"]].copy()
+
+    total_batches = int(len(sum_df))
+    alert_batches = int(len(alert_df))
+    labeled_f1 = test_batches_df["f1"].dropna()
+    latest_f1 = f"{float(labeled_f1.iloc[-1]):.3f}" if not labeled_f1.empty else "Pending"
+
+    # Prominent Alert Summary Banner
+    if not alert_df.empty:
+        lines = [
+            f"- **`{r['batch']}`** *([{'Simulated' if r['is_simulated'] else 'Test Set'}])* — **{r['alert_reason']}**"
+            for _, r in alert_df.iterrows()
+        ]
+        st.error(
+            f"**🚨 {alert_batches} of {total_batches} batches triggered review alerts:**\n"
+            + "\n".join(lines)
+        )
+    else:
+        st.success(f"All {total_batches} monitored batches are healthy — no alerts triggered.")
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Test Set Batches", f"{len(test_batches_df)}")
+    k2.metric("Simulated Stress Batches", f"{len(sim_batches_df)}")
+    k3.metric("Alerted Batches", f"{alert_batches} / {total_batches}")
+    k4.metric("Latest Test Set F1", latest_f1)
+
+    st.divider()
+    st.markdown("### 1. Batch Health Overview")
+
+    st.markdown("#### A. Held-Out Test Set Replay (Real Test Data — Baseline Check)")
+    if test_batches_df.empty:
+        st.info("No held-out test set batches found.")
+    else:
+        test_overview = pd.DataFrame(
+            {
+                "Batch": test_batches_df["batch"],
+                "Source": test_batches_df["source"],
+                "Alert Status": test_batches_df["is_alert"].map(
+                    lambda x: "🚨 ALERT" if bool(x) else "✅ Healthy"
+                ),
+                "Feature Alerts": test_batches_df["drift_alerts"].astype(int),
+                "Score PSI (≥0.20)": test_batches_df["score_psi"].map(lambda v: f"{float(v):.3f}"),
+                "Cluster TV (≥0.15)": test_batches_df["cluster_tv"].map(lambda v: f"{float(v):.3f}"),
+                "F1 Score": test_batches_df["f1"].map(
+                    lambda v: f"{float(v):.3f}" if pd.notna(v) else "Pending labels"
+                ),
+            }
+        )
+        st.dataframe(test_overview, width="stretch", hide_index=True)
+
+    st.markdown("#### B. Simulated Drift Stress-Tests (Synthetic Shifted Data — Alert Verification)")
+    if sim_batches_df.empty:
+        st.info("No simulated stress-test batches found.")
+    else:
+        sim_overview = pd.DataFrame(
+            {
+                "Batch": sim_batches_df["batch"],
+                "Simulated Scenario": sim_batches_df["scenario"],
+                "Alert Status": sim_batches_df["is_alert"].map(
+                    lambda x: "🚨 ALERT" if bool(x) else "✅ Healthy"
+                ),
+                "Alert Reason": sim_batches_df["alert_reason"],
+                "Feature Alerts": sim_batches_df["drift_alerts"].astype(int),
+                "Score PSI (≥0.20)": sim_batches_df["score_psi"].map(lambda v: f"{float(v):.3f}"),
+                "Cluster TV (≥0.15)": sim_batches_df["cluster_tv"].map(lambda v: f"{float(v):.3f}"),
+            }
+        )
+        st.dataframe(sim_overview, width="stretch", hide_index=True)
+
+    st.divider()
+    st.markdown("### 2. Inspect Batch Drift Details")
+
+    batch_names = sum_df["batch"].tolist()
+    batch_lookup = sum_df.set_index("batch")
+    default_idx = next(
+        (i for i, flag in enumerate(sum_df["is_alert"]) if bool(flag)),
+        0,
+    )
+
+    def _format_batch(name: str) -> str:
+        r = batch_lookup.loc[name]
+        icon = "🚨 ALERT" if bool(r["is_alert"]) else "✅ OK"
+        tag = "Simulated" if bool(r["is_simulated"]) else "Test Set"
+        return f"{icon} | [{tag}] {name}"
+
+    selected_batch = st.selectbox(
+        "Select Batch to Inspect",
+        batch_names,
+        index=default_idx,
+        format_func=_format_batch,
+    )
+    b_row = batch_lookup.loc[selected_batch]
+    b_tag = "Simulated Stress-Test" if bool(b_row["is_simulated"]) else "Test Set (Held-out)"
+
+    if bool(b_row["is_alert"]):
+        st.warning(
+            f"**🚨 ALERT — `{selected_batch}`**  \n"
+            f"**Source:** {b_tag} — {b_row['scenario']}  \n"
+            f"**Triggered By:** {b_row['alert_reason']}"
+        )
+    else:
+        st.success(
+            f"**✅ Healthy — `{selected_batch}`**  \n"
+            f"**Source:** {b_tag} — {b_row['scenario']}  \n"
+            f"**Triggered By:** None (all metrics within thresholds)"
+        )
+
+    b_drift = drift_df[drift_df["batch"] == selected_batch].copy()
+    b_drift = b_drift.sort_values("value", ascending=False)
+
+    left, right = st.columns([1.1, 1])
+    with left:
+        st.markdown("**Top Features by Drift Magnitude**")
+        top_drift = b_drift.head(8).set_index("feature")[["value"]]
+        st.bar_chart(top_drift, height=260)
+
+    with right:
+        st.markdown("**Feature Drift Status**")
+        alerted = b_drift[b_drift["alert"] == True]  # noqa: E712
+        show_df = alerted if not alerted.empty else b_drift.head(8)
+        feat_table = pd.DataFrame(
+            {
+                "Feature": show_df["feature"],
+                "Metric": show_df["metric"].map({"PSI": "PSI", "total_variation": "TV"}).fillna(show_df["metric"]),
+                "Value": show_df["value"].map(lambda v: f"{float(v):.3f}"),
+                "Threshold": show_df["threshold"].map(lambda v: f"{float(v):.2f}"),
+                "Status": show_df["alert"].map(lambda x: "⚠️ Drift" if bool(x) else "✅ OK"),
+            }
+        )
+        st.dataframe(feat_table, width="stretch", hide_index=True)
+
+    if not cl_df.empty:
+        b_cl = cl_df[cl_df["batch"] == selected_batch].copy()
+        if not b_cl.empty:
+            st.markdown("**Persona Share Shift (Reference vs. Current Batch)**")
+            cl_left, cl_right = st.columns([1.1, 1])
+            with cl_left:
+                chart_df = b_cl.set_index("persona")[["ref_share", "current_share"]].rename(
+                    columns={"ref_share": "Reference Share", "current_share": "Current Share"}
+                )
+                st.bar_chart(chart_df, height=240)
+            with cl_right:
+                cl_table = pd.DataFrame(
+                    {
+                        "Persona": b_cl["persona"],
+                        "Reference": b_cl["ref_share"].map(lambda v: f"{float(v):.1%}"),
+                        "Current": b_cl["current_share"].map(lambda v: f"{float(v):.1%}"),
+                        "Shift": b_cl["share_delta"].map(lambda v: f"{float(v):+.1%}"),
+                    }
+                )
+                st.dataframe(cl_table, width="stretch", hide_index=True)
+
+    with st.expander("Monitoring Trigger Thresholds (4 Pillars)", expanded=False):
+        rules = pd.DataFrame(
+            [
+                {"Pillar": "1. Input Feature Drift", "Metric": "PSI (numeric) / TV (categorical)", "Alert Trigger": "PSI ≥ 0.25 or TV ≥ 0.15"},
+                {"Pillar": "2. Prediction Score Drift", "Metric": "Score PSI vs. training", "Alert Trigger": "Score PSI ≥ 0.20"},
+                {"Pillar": "3. Segment Stability", "Metric": "Persona Share TV", "Alert Trigger": "Cluster TV ≥ 0.15"},
+                {"Pillar": "4. Delayed-Label Quality", "Metric": "F1 Drop vs. validation", "Alert Trigger": "F1 drop > 0.10 (≥ 200 labels)"},
+            ]
+        )
+        st.dataframe(rules, width="stretch", hide_index=True)
+
+    st.caption(mon["note"])
+
+
 def page_summary() -> None:
-    st.subheader("Model Performance, Segmentation & Monitoring Summary")
-    t_perf, t_exp, t_seg, t_mon = st.tabs(
-        ["Model Performance", "Explainability & Fairness", "Segmentation Overview", "Monitoring & Drift"]
+    st.subheader("Model Overview & Governance")
+    t_perf, t_exp, t_seg = st.tabs(
+        ["Model Performance", "Explainability & Fairness", "Segmentation Overview"]
     )
 
     with t_perf:
@@ -509,19 +749,6 @@ def page_summary() -> None:
         st.markdown("**Risk Tier × Persona Action Matrix**")
         st.dataframe(matrix_df, width="stretch", hide_index=True)
 
-    with t_mon:
-        mon = api_get("/monitoring")
-        sum_df = pd.DataFrame(mon["summary"])
-        drift_df = pd.DataFrame(mon["drift"])
-        st.dataframe(
-            sum_df[["batch", "rows", "drift_alerts", "score_psi", "cluster_tv", "performance_status", "f1", "review_trigger"]],
-            width="stretch",
-            hide_index=True,
-        )
-        alerts = drift_df[drift_df["alert"] == True]  # noqa: E712
-        st.markdown("**Feature Drift Alerts**")
-        st.dataframe(alerts if not alerts.empty else drift_df.head(10), width="stretch", hide_index=True)
-
 
 def main() -> None:
     st.title("Digital Bank | Churn Prediction & Retention Demo")
@@ -535,7 +762,8 @@ def main() -> None:
             "Test Customer Explorer",
             "Predict New Customer",
             "Campaign & Budget Planner",
-            "Model & Monitoring Summary",
+            "Model Monitoring",
+            "Model Overview",
         ],
     )
 
@@ -557,6 +785,8 @@ def main() -> None:
         page_predict_new(assumptions)
     elif page == "Campaign & Budget Planner":
         page_campaign(assumptions, budget)
+    elif page == "Model Monitoring":
+        page_monitoring()
     else:
         page_summary()
 
